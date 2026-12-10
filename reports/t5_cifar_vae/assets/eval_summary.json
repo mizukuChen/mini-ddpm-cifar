@@ -1,0 +1,66 @@
+{
+  "smoke": false,
+  "device": "cuda",
+  "ckpt_f2": "/root/autodl-tmp/mini-ddpm-cifar/runs/vae_f2_16x16x4/best.pt",
+  "ckpt_f4": "/root/autodl-tmp/mini-ddpm-cifar/runs/vae_f4_8x8x4/best.pt",
+  "results": [
+    {
+      "name": "vae_f2_16x16x4",
+      "checkpoint_epoch": 49,
+      "param_counts": {
+        "total": 2843979,
+        "encoder": 1313608,
+        "decoder": 1530371
+      },
+      "latent_shape": [
+        4,
+        16,
+        16
+      ],
+      "latent_dims": 1024,
+      "compression_ratio": 3.0,
+      "kl_weight": 0.001,
+      "num_eval_images": 10000,
+      "psnr_mean": 38.857154846191406,
+      "psnr_std": 3.051132917404175,
+      "ssim_mean": 0.9927688241004944,
+      "ssim_std": 0.005698053166270256,
+      "mse_px": 0.0006705139967612922,
+      "kl_per_sample": 2467.70746875,
+      "kl_per_dim": 2.4098705749511717,
+      "mu_mean": 0.008300599863380194,
+      "mu_std": 0.967875879868685,
+      "sigma_mean": 0.11539823517799377,
+      "z_std": 0.9781846669624059
+    },
+    {
+      "name": "vae_f4_8x8x4",
+      "checkpoint_epoch": 45,
+      "param_counts": {
+        "total": 11781067,
+        "encoder": 5341896,
+        "decoder": 6439171
+      },
+      "latent_shape": [
+        4,
+        8,
+        8
+      ],
+      "latent_dims": 256,
+      "compression_ratio": 12.0,
+      "kl_weight": 0.001,
+      "num_eval_images": 10000,
+      "psnr_mean": 28.877037048339844,
+      "psnr_std": 3.059412717819214,
+      "ssim_mean": 0.9352527260780334,
+      "ssim_std": 0.034475188702344894,
+      "mse_px": 0.006480455188453198,
+      "kl_per_sample": 992.1117923828125,
+      "kl_per_dim": 3.8754366889953613,
+      "mu_mean": 0.020583342753350733,
+      "mu_std": 1.014609649657192,
+      "sigma_mean": 0.02189526764154434,
+      "z_std": 1.0148646327735689
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+/data/
+runs/*_smoke/
+runs/eval_vae_smoke/
+*.pt
+!runs/vae_f2_16x16x4/best.pt
+!runs/vae_f4_8x8x4/best.pt
+*.pth
+*.pdf
+*.typ
