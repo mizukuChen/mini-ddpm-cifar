@@ -1,0 +1,46 @@
+{
+  "name": "ldm_f4_8x8x4",
+  "mode": "latent",
+  "model": {
+    "in_channels": 4,
+    "out_channels": 4,
+    "image_size": 8,
+    "base_ch": 112,
+    "ch_mult": [1, 2],
+    "num_res_blocks": 2,
+    "attn_resolutions": [8, 4],
+    "num_heads": 4,
+    "dropout": 0.1,
+    "num_classes": null
+  },
+  "diffusion": {
+    "timesteps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "schedule": "linear",
+    "clip_x0": false
+  },
+  "vae": {
+    "ckpt": "runs/vae_f4_8x8x4/best.pt",
+    "latent_cache": "runs/latents_vae_f4_8x8x4_train.pt",
+    "smoke_latent_cache": "runs/latents_vae_f4_8x8x4_smoke.pt",
+    "posterior_mode": "sample"
+  },
+  "train": {
+    "total_steps": 30000,
+    "batch_size": 128,
+    "lr": 0.0002,
+    "min_lr": 0.00001,
+    "warmup_steps": 1000,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "ema_decay": 0.9999,
+    "horizontal_flip": true,
+    "seed": 42,
+    "num_workers": 2,
+    "log_every": 200,
+    "checkpoint_steps": [2000, 5000, 10000, 15000, 20000, 25000, 30000],
+    "sample_num_steps": 50,
+    "sample_grid_size": 16
+  }
+}

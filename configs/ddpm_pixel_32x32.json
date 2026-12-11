@@ -1,0 +1,41 @@
+{
+  "name": "ddpm_pixel_32x32",
+  "mode": "pixel",
+  "model": {
+    "in_channels": 3,
+    "out_channels": 3,
+    "image_size": 32,
+    "base_ch": 64,
+    "ch_mult": [1, 2, 2, 3],
+    "num_res_blocks": 2,
+    "attn_resolutions": [8, 4],
+    "num_heads": 4,
+    "dropout": 0.1,
+    "num_classes": null
+  },
+  "diffusion": {
+    "timesteps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "schedule": "linear",
+    "clip_x0": true
+  },
+  "vae": null,
+  "train": {
+    "total_steps": 30000,
+    "batch_size": 128,
+    "lr": 0.0002,
+    "min_lr": 0.00001,
+    "warmup_steps": 1000,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "ema_decay": 0.9999,
+    "horizontal_flip": true,
+    "seed": 42,
+    "num_workers": 2,
+    "log_every": 200,
+    "checkpoint_steps": [2000, 5000, 10000, 15000, 20000, 25000, 30000],
+    "sample_num_steps": 50,
+    "sample_grid_size": 16
+  }
+}
