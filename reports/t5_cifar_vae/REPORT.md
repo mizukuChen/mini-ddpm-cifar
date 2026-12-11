@@ -7,15 +7,15 @@
 
 ---
 
-## 二、纯卷积 VAE 架构与损失归约设计
+## 二、VAE 架构设计
 
-### 2.1 网络结构与两版参数量变化
+### 2.1 网络结构
 
 两种不同压缩尺度模型共用同一套轻量化纯卷积 ResNet 编解码器：
-- **输入输出范围**：输入图像统一归一化到 `[-1, 1]`（训练集附带随机水平翻转）；解码器末端采用无 `Tanh` 的线性卷积输出，避免像素边界（`-1` / `+1`）处的激活梯度饱和，评估与可视化时再经 `((x + 1) / 2).clamp(0, 1)` 映射回 `[0, 1]`。
+- **输入输出范围**：输入图像统一归一化到 `[-1, 1]`，解码器末端采用线性输出直接对齐 `[-1, 1]` 目标范围，评估与可视化时再映射回 `[0, 1]`。
 - **残差块 `ResBlock`**：`GroupNorm (max 32 groups) → SiLU → Conv3×3 → GroupNorm → SiLU → Conv3×3 + Skip`（通道数变化时配 `1×1` 卷积快捷连接），避免 `BatchNorm` 在小 batch 下的统计抖动。
 - **上下采样**：下采样采用 `stride=2` 的 `3×3` 卷积；上采样采用最近邻插值（`scale_factor=2`）接 `3×3` 卷积，规避反卷积棋盘格伪影。
-- **重参数化与数值保护**：编码器输出 `8` 通道特征并沿通道拆分为后验均值 $\mu$ 与对数方差 $\log\sigma^2$；对 $\log\sigma^2$ 施加 `clamp(-30.0, 20.0)` 防止 `exp(logvar)` 溢出 `NaN`，随后按 $z = \mu + \exp(0.5\log\sigma^2)\odot\epsilon,\ \epsilon\sim\mathcal{N}(0,I)$ 采样；确定性重建评估时直接令 $z=\mu$。
+- **重参数化与数值保护**：编码器输出 `8` 通道特征并沿通道拆分为后验均值 $\mu$ 与对数方差 $\log\sigma^2$；对 $\log\sigma^2$ 做数值截断以保证采样稳定，随后按 $z = \mu + \exp(0.5\log\sigma^2)\odot\epsilon,\ \epsilon\sim\mathcal{N}(0,I)$ 采样；确定性重建评估时直接令 $z=\mu$。
 
 表 1 对比了两版模型在 `base_ch=64`、`num_res_blocks=2`、`latent_channels=4` 下的层数与参数量变化：
 
@@ -26,7 +26,7 @@
 
 *表 1：两版纯卷积 VAE 的结构配置与参数量对比*
 
-### 2.2 损失函数归约口径与跨尺寸可比性
+### 2.2 损失函数归约方法
 
 为了使 $1024$ 维与 $256$ 维两种潜空间下的正则强度具有严格可比性，本实验采用 **单样本空间与通道维求和、Batch 维求平均（ELBO 求和口径）** 的归约方式：
 $$\mathcal{L}_{\text{recon}} = \frac{1}{B}\sum_{b=1}^{B}\sum_{c,h,w}\bigl(x_{b,c,h,w}-\hat{x}_{b,c,h,w}\bigr)^2, \qquad \mathcal{L}_{\text{KL}} = \frac{1}{B}\sum_{b=1}^{B}\left(-\frac{1}{2}\sum_{c,h,w}\bigl(1 + \log\sigma^2 - \mu^2 - \sigma^2\bigr)\right)$$
@@ -38,10 +38,10 @@ $$\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{recon}} + w_{\text{kl}}\,\math
 
 ---
 
-## 三、两阶段训练记录与收敛曲线
+## 三、训练记录
 
 训练遵循“本地 CPU 冒烟验证 → 云端 RTX 4090 D 正式训练”两阶段流程。
-正式训练统一采用 `AdamW`（`lr=2e-4`、`CosineAnnealingLR` 退火至 `1e-5`、`weight_decay=0.0`）、梯度裁剪 `grad_clip=1.0`、`batch_size=128`、共 `50 epochs`（`19,550 steps`）并启用 `--amp` 混合精度加速。
+正式训练阶段对训练集采用随机水平翻转数据增强，统一采用 `AdamW`（`lr=2e-4`、`CosineAnnealingLR` 退火至 `1e-5`、`weight_decay=0.0`）、梯度裁剪 `grad_clip=1.0`、`batch_size=128`、共 `50 epochs`（`19,550 steps`）并启用 `--amp` 混合精度加速。
 
 | 阶段 | 模型 | 硬件设备 | 规模与配置 | 总耗时 | 最优轮次 | 验证指标变化（Epoch 1 → Best） |
 | :--- | :--- | :--- | :--- | ---: | :---: | :--- |
@@ -60,7 +60,7 @@ $$\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{recon}} + w_{\text{kl}}\,\math
 
 ---
 
-## 四、确定性重建定量与定性对比
+## 四、重建效果对比
 
 使用各自的最佳权重，在全部 **10,000 张 CIFAR-10 测试集图像**上以后验均值 $z=\mu$ 执行确定性重建，并在 `[0, 1]` 空间统计 PSNR 与 SSIM，同时统计真实图像编码后的后验分布参数（表 3）：
 
@@ -82,7 +82,7 @@ $$\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{recon}} + w_{\text{kl}}\,\math
 
 ---
 
-## 五、标准正态先验采样与聚合后验差异分析
+## 五、标准正态分布采样结果分析
 
 固定随机种子（`seed=42`），从标准正态先验 $z\sim\mathcal{N}(0,I)$ 直接采样 64 个潜张量送入两版解码器，得到图 3 所示的 8×8 未筛选网格：
 
