@@ -1,0 +1,21 @@
+{
+  "vae_ckpt": "/root/mini-ddpm/mini-ddpm-cifar/runs/vae_f2_16x16x4/best.pt",
+  "device": "cuda",
+  "amp": true,
+  "num_samples": 50000,
+  "latent_shape": [
+    4,
+    16,
+    16
+  ],
+  "posterior_mode": "sample",
+  "seed": 42,
+  "encode_time_seconds": 6.479244122281671,
+  "mu_mean": 0.010439633391797543,
+  "mu_std": 0.9678772687911987,
+  "sigma_mean": 0.11519765853881836,
+  "z_mean": 0.010431178845465183,
+  "z_std": 0.9781330227851868,
+  "scale_factor": 1.0223558316767059,
+  "scaled_z_std": 0.9999999403953552
+}
