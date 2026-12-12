@@ -1,6 +1,6 @@
 # mini-ddpm-cifar-vae 实验报告
 
-## 一、实验内容
+## 一、实验目标
 
 本实验从 MNIST 灰度手写数字（$28\times28\times1$）过渡到 CIFAR-10 自然彩色图像（$32\times32\times3$ RGB，50,000 张训练集 / 10,000 张测试集），训练两个不同压缩尺度的纯卷积变分自编码器（ConvVAE），潜空间形状分别为 **$16\times16\times4$**（$f=2$，压缩比 $3.0\times$）与 **$8\times8\times4$**（$f=4$，压缩比 $12.0\times$）。
 在此基础上，系统对比两版模型在确定性重建质量（PSNR / SSIM）与标准正态先验采样上的表现；权衡压缩率与保真度后，选定 **`vae_f4_8x8x4`（$8\times8\times4$）** 作为题目 6（`mini-ddpm-cifar-ldm`）的潜空间编解码器。
