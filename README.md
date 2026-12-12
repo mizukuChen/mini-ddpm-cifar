@@ -7,7 +7,7 @@
 | **题目 5** | `mini-ddpm-cifar-vae`：训练 $16\times16\times4$ 与 $8\times8\times4$ 纯卷积 VAE | ✅ 已完成 | [REPORT.md](reports/t5_cifar_vae/REPORT.md) |
 | **题目 6** | `mini-ddpm-cifar-ldm`：比较像素空间扩散与潜空间扩散 | ✅ 已完成 | [REPORT.md](reports/t6_cifar_ldm/REPORT.md) |
 | **题目 7** | `mini-ddpm-latent-ablation`：比较不同 VAE latent 压缩率对扩散生成的影响 | ✅ 已完成 | [REPORT.md](reports/t7_latent_ablation/REPORT.md) |
-| **题目 8** | `mini-ddpm-cifar-conditional`：CIFAR-10 10 类条件嵌入与 CFG 生成 | ⏳ 待完成 | — |
+| **题目 8** | `mini-ddpm-cifar-conditional`：CIFAR-10 10 类条件嵌入与 CFG 生成 | ✅ 已完成 | [REPORT.md](reports/t8_cifar_conditional/REPORT.md) |
 
 ---
 
