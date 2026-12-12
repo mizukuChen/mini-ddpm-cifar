@@ -156,3 +156,40 @@ python -m scripts.eval_latent_ablation --amp --num-workers 4
 ![FID 随样本数与累计训练时间变化曲线](reports/t7_latent_ablation/assets/fid_ablation_curves.png)
 
 ![CIFAR-10 五联视觉对比](reports/t7_latent_ablation/assets/comparison_5way.png)
+
+---
+
+## 6. 题目 8：`mini-ddpm-cifar-conditional`（CIFAR-10 类别条件与 CFG 生成）
+
+复用题目 7 选定的冻结 `vae_f2_16x16x4`（$16\times 16\times 4$，`scale_factor=1.022356`），在去噪 U-Net 中加入 10 个类别嵌入与 1 个空条件嵌入（`12,978,068` 参数，条件丢弃概率 `p_uncond=0.1`），在 RTX 3090 / AMP `bf16` 下训练 `30,000` 步（`2726.67 s`，峰值显存 `1272.5 MB`），并用独立训练的 CIFAR-10 `ResNet-18`（真实测试集准确率 **`91.53%`**）评估 `CFG s ∈ {1, 2, 4}` 的分类准确率、类别切换连贯性与失败案例。完整分析见 [reports/t8_cifar_conditional/REPORT.md](reports/t8_cifar_conditional/REPORT.md)。
+
+### 6.1 复现命令
+
+```bash
+# 1. 本地 CPU 快速冒烟验证
+python -m scripts.train_diffusion --config configs/ldm_f2_16x16x4_cfg.json --smoke
+
+# 2. 云端 GPU 正式训练与独立分类器 CFG 评估（RTX 3090, AMP bf16）
+python -m scripts.train_diffusion --config configs/ldm_f2_16x16x4_cfg.json --amp --num-workers 4
+python -m scripts.eval_cifar_cfg \
+  --data-dir ../_shared/datasets \
+  --checkpoint runs/ldm_f2_16x16x4_cfg/last.pt \
+  --vae-checkpoint runs/vae_f2_16x16x4/best.pt \
+  --output runs/eval_t8_cfg \
+  --scales 1 2 4
+```
+
+### 6.2 核心实验结果速览（`1,000` 张平衡样本，50 步 DDIM）
+
+| 设置 | 总体准确率 | 最高 / 最低类别准确率 | 1,000 张采样耗时 (`bsz=64`) | 主要混淆对（计数） |
+| :--- | ---: | :--- | ---: | :--- |
+| 真实测试集 (`10,000` 张) | **91.53%** | `automobile 96.6%` / `cat 80.7%` | — | `cat↔dog` |
+| **CFG `s=1`** | `69.30%` | `frog 85.0%` / `cat 52.0%` | **`11.72 s`** | `dog→cat` (`29`), `cat→dog` (`24`), `airplane→ship` (`10`) |
+| **CFG `s=2`** *(推荐平衡)* | **91.50%** | `frog 100.0%` / `cat 73.0%` | `22.71 s` | `cat→dog` (`19`), `dog→cat` (`11`), `bird→frog` (`5`) |
+| **CFG `s=4`** | **97.80%** | `auto/deer/frog/ship 100.0%` / `cat 91.0%` | `23.03 s` | `cat→dog` (`6`), `bird→frog` (`3`), `dog→cat` (`3`) |
+
+**类别切换网格与未筛选样本（`CFG s=2`）：**
+
+![CFG s=2 类别切换网格](reports/t8_cifar_conditional/assets/class_switch_cfg2.png)
+
+![CFG s=2 未筛选样本](reports/t8_cifar_conditional/assets/uncurated_cfg2.png)
