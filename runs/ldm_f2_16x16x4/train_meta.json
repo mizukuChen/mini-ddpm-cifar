@@ -1,0 +1,62 @@
+{
+  "name": "ldm_f2_16x16x4",
+  "mode": "latent",
+  "device": "cuda",
+  "amp": true,
+  "amp_dtype": "torch.bfloat16",
+  "param_count": 12849940,
+  "total_steps": 30000,
+  "batch_size": 128,
+  "samples_seen": 3840000,
+  "cumulative_train_seconds": 2766.6445709001273,
+  "steps_per_sec": 10.843460094420262,
+  "images_per_sec": 1387.9628920857936,
+  "peak_vram_mb": 1270.1953125,
+  "scale_factor": 1.0223558316767059,
+  "vae_ckpt": "runs/vae_f2_16x16x4/best.pt",
+  "checkpoints": [
+    {
+      "step": 2000,
+      "samples_seen": 256000,
+      "cumulative_train_seconds": 191.65673719719052,
+      "file": "ckpt_step_002000.pt"
+    },
+    {
+      "step": 5000,
+      "samples_seen": 640000,
+      "cumulative_train_seconds": 466.35049644857645,
+      "file": "ckpt_step_005000.pt"
+    },
+    {
+      "step": 10000,
+      "samples_seen": 1280000,
+      "cumulative_train_seconds": 925.680714732036,
+      "file": "ckpt_step_010000.pt"
+    },
+    {
+      "step": 15000,
+      "samples_seen": 1920000,
+      "cumulative_train_seconds": 1391.1671463605016,
+      "file": "ckpt_step_015000.pt"
+    },
+    {
+      "step": 20000,
+      "samples_seen": 2560000,
+      "cumulative_train_seconds": 1848.842777889222,
+      "file": "ckpt_step_020000.pt"
+    },
+    {
+      "step": 25000,
+      "samples_seen": 3200000,
+      "cumulative_train_seconds": 2306.3938706386834,
+      "file": "ckpt_step_025000.pt"
+    },
+    {
+      "step": 30000,
+      "samples_seen": 3840000,
+      "cumulative_train_seconds": 2766.6445709001273,
+      "file": "ckpt_step_030000.pt"
+    }
+  ],
+  "final_loss": 0.201363
+}

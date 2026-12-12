@@ -1,0 +1,449 @@
+{
+  "protocol": {
+    "device": "cuda",
+    "amp": true,
+    "pretrained_inception": true,
+    "num_real_images": 10000,
+    "num_gen_samples": 5000,
+    "sample_steps": 50,
+    "eta": 0.0,
+    "seed": 42,
+    "real_stats_cache": "/root/mini-ddpm/_shared/eval_cache/cifar10_test_inception_v3_stats.npz",
+    "f4_source": "reused:/root/mini-ddpm/mini-ddpm-cifar/runs/eval_t6_ldm/eval_summary.json",
+    "pixel_final_fid_ref": 30.785284114174488
+  },
+  "vae_metrics": {
+    "vae_f2_16x16x4": {
+      "name": "vae_f2_16x16x4",
+      "checkpoint_epoch": 49,
+      "param_counts": {
+        "total": 2843979,
+        "encoder": 1313608,
+        "decoder": 1530371
+      },
+      "latent_shape": [
+        4,
+        16,
+        16
+      ],
+      "latent_dims": 1024,
+      "compression_ratio": 3.0,
+      "kl_weight": 0.001,
+      "num_eval_images": 10000,
+      "psnr_mean": 38.857154846191406,
+      "psnr_std": 3.051132917404175,
+      "ssim_mean": 0.9927688241004944,
+      "ssim_std": 0.005698053166270256,
+      "mse_px": 0.0006705139967612922,
+      "kl_per_sample": 2467.70746875,
+      "kl_per_dim": 2.4098705749511717,
+      "mu_mean": 0.008300599863380194,
+      "mu_std": 0.967875879868685,
+      "sigma_mean": 0.11539823517799377,
+      "z_std": 0.9781846669624059
+    },
+    "vae_f4_8x8x4": {
+      "name": "vae_f4_8x8x4",
+      "checkpoint_epoch": 45,
+      "param_counts": {
+        "total": 11781067,
+        "encoder": 5341896,
+        "decoder": 6439171
+      },
+      "latent_shape": [
+        4,
+        8,
+        8
+      ],
+      "latent_dims": 256,
+      "compression_ratio": 12.0,
+      "kl_weight": 0.001,
+      "num_eval_images": 10000,
+      "psnr_mean": 28.877037048339844,
+      "psnr_std": 3.059412717819214,
+      "ssim_mean": 0.9352527260780334,
+      "ssim_std": 0.034475188702344894,
+      "mse_px": 0.006480455188453198,
+      "kl_per_sample": 992.1117923828125,
+      "kl_per_dim": 3.8754366889953613,
+      "mu_mean": 0.020583342753350733,
+      "mu_std": 1.014609649657192,
+      "sigma_mean": 0.02189526764154434,
+      "z_std": 1.0148646327735689
+    }
+  },
+  "f2_arch": {
+    "input_resolution": "16x16x4",
+    "num_downsamples": 2,
+    "resolutions": [
+      16,
+      8,
+      4
+    ],
+    "resolutions_str": "16 -> 8 -> 4",
+    "channels": [
+      88,
+      176,
+      176
+    ],
+    "attn_resolutions": [
+      8,
+      4
+    ]
+  },
+  "f4_arch": {
+    "input_resolution": "8x8x4",
+    "num_downsamples": 1,
+    "resolutions": [
+      8,
+      4
+    ],
+    "resolutions_str": "8 -> 4",
+    "channels": [
+      112,
+      224
+    ],
+    "attn_resolutions": [
+      8,
+      4
+    ]
+  },
+  "f2_train_meta": {
+    "name": "ldm_f2_16x16x4",
+    "mode": "latent",
+    "device": "cuda",
+    "amp": true,
+    "amp_dtype": "torch.bfloat16",
+    "param_count": 12849940,
+    "total_steps": 30000,
+    "batch_size": 128,
+    "samples_seen": 3840000,
+    "cumulative_train_seconds": 2766.6445709001273,
+    "steps_per_sec": 10.843460094420262,
+    "images_per_sec": 1387.9628920857936,
+    "peak_vram_mb": 1270.1953125,
+    "scale_factor": 1.0223558316767059,
+    "vae_ckpt": "runs/vae_f2_16x16x4/best.pt",
+    "checkpoints": [
+      {
+        "step": 2000,
+        "samples_seen": 256000,
+        "cumulative_train_seconds": 191.65673719719052,
+        "file": "ckpt_step_002000.pt"
+      },
+      {
+        "step": 5000,
+        "samples_seen": 640000,
+        "cumulative_train_seconds": 466.35049644857645,
+        "file": "ckpt_step_005000.pt"
+      },
+      {
+        "step": 10000,
+        "samples_seen": 1280000,
+        "cumulative_train_seconds": 925.680714732036,
+        "file": "ckpt_step_010000.pt"
+      },
+      {
+        "step": 15000,
+        "samples_seen": 1920000,
+        "cumulative_train_seconds": 1391.1671463605016,
+        "file": "ckpt_step_015000.pt"
+      },
+      {
+        "step": 20000,
+        "samples_seen": 2560000,
+        "cumulative_train_seconds": 1848.842777889222,
+        "file": "ckpt_step_020000.pt"
+      },
+      {
+        "step": 25000,
+        "samples_seen": 3200000,
+        "cumulative_train_seconds": 2306.3938706386834,
+        "file": "ckpt_step_025000.pt"
+      },
+      {
+        "step": 30000,
+        "samples_seen": 3840000,
+        "cumulative_train_seconds": 2766.6445709001273,
+        "file": "ckpt_step_030000.pt"
+      }
+    ],
+    "final_loss": 0.201363
+  },
+  "f4_train_meta": {
+    "name": "ldm_f4_8x8x4",
+    "mode": "latent",
+    "device": "cuda",
+    "amp": true,
+    "amp_dtype": "torch.bfloat16",
+    "param_count": 12457540,
+    "total_steps": 30000,
+    "batch_size": 128,
+    "samples_seen": 3840000,
+    "cumulative_train_seconds": 2055.7092656195164,
+    "steps_per_sec": 14.59350332351549,
+    "images_per_sec": 1867.9684254099827,
+    "peak_vram_mb": 685.45068359375,
+    "scale_factor": 0.9833750389488168,
+    "vae_ckpt": "runs/vae_f4_8x8x4/best.pt",
+    "checkpoints": [
+      {
+        "step": 2000,
+        "samples_seen": 256000,
+        "cumulative_train_seconds": 144.2458389410749,
+        "file": "ckpt_step_002000.pt"
+      },
+      {
+        "step": 5000,
+        "samples_seen": 640000,
+        "cumulative_train_seconds": 351.3339155903086,
+        "file": "ckpt_step_005000.pt"
+      },
+      {
+        "step": 10000,
+        "samples_seen": 1280000,
+        "cumulative_train_seconds": 695.0361138470471,
+        "file": "ckpt_step_010000.pt"
+      },
+      {
+        "step": 15000,
+        "samples_seen": 1920000,
+        "cumulative_train_seconds": 1034.4621581546962,
+        "file": "ckpt_step_015000.pt"
+      },
+      {
+        "step": 20000,
+        "samples_seen": 2560000,
+        "cumulative_train_seconds": 1376.1365439090878,
+        "file": "ckpt_step_020000.pt"
+      },
+      {
+        "step": 25000,
+        "samples_seen": 3200000,
+        "cumulative_train_seconds": 1714.2833810048178,
+        "file": "ckpt_step_025000.pt"
+      },
+      {
+        "step": 30000,
+        "samples_seen": 3840000,
+        "cumulative_train_seconds": 2055.7092656195164,
+        "file": "ckpt_step_030000.pt"
+      }
+    ],
+    "final_loss": 0.206284
+  },
+  "f2_encode_meta": {
+    "vae_ckpt": "/root/mini-ddpm/mini-ddpm-cifar/runs/vae_f2_16x16x4/best.pt",
+    "device": "cuda",
+    "amp": true,
+    "num_samples": 50000,
+    "latent_shape": [
+      4,
+      16,
+      16
+    ],
+    "posterior_mode": "sample",
+    "seed": 42,
+    "encode_time_seconds": 6.479244122281671,
+    "mu_mean": 0.010439633391797543,
+    "mu_std": 0.9678772687911987,
+    "sigma_mean": 0.11519765853881836,
+    "z_mean": 0.010431178845465183,
+    "z_std": 0.9781330227851868,
+    "scale_factor": 1.0223558316767059,
+    "scaled_z_std": 0.9999999403953552
+  },
+  "f4_encode_meta": {
+    "vae_ckpt": "/root/mini-ddpm/mini-ddpm-cifar/runs/vae_f4_8x8x4/best.pt",
+    "device": "cuda",
+    "amp": true,
+    "num_samples": 50000,
+    "latent_shape": [
+      4,
+      8,
+      8
+    ],
+    "posterior_mode": "sample",
+    "seed": 42,
+    "encode_time_seconds": 6.857710687443614,
+    "mu_mean": 0.025965146720409393,
+    "mu_std": 1.0166444778442383,
+    "sigma_mean": 0.021917058154940605,
+    "z_mean": 0.02596602961421013,
+    "z_std": 1.0169060230255127,
+    "scale_factor": 0.9833750389488168,
+    "scaled_z_std": 0.9999999403953552
+  },
+  "f2_checkpoints": [
+    {
+      "checkpoint": "ckpt_step_002000.pt",
+      "step": 2000,
+      "samples_seen": 256000,
+      "cumulative_train_seconds": 191.65673719719052,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 84.3051984082719
+    },
+    {
+      "checkpoint": "ckpt_step_005000.pt",
+      "step": 5000,
+      "samples_seen": 640000,
+      "cumulative_train_seconds": 466.35049644857645,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 51.45113407481392
+    },
+    {
+      "checkpoint": "ckpt_step_010000.pt",
+      "step": 10000,
+      "samples_seen": 1280000,
+      "cumulative_train_seconds": 925.680714732036,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 41.74526071722818
+    },
+    {
+      "checkpoint": "ckpt_step_015000.pt",
+      "step": 15000,
+      "samples_seen": 1920000,
+      "cumulative_train_seconds": 1391.1671463605016,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 37.42994403135742
+    },
+    {
+      "checkpoint": "ckpt_step_020000.pt",
+      "step": 20000,
+      "samples_seen": 2560000,
+      "cumulative_train_seconds": 1848.842777889222,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 34.92050573956533
+    },
+    {
+      "checkpoint": "ckpt_step_025000.pt",
+      "step": 25000,
+      "samples_seen": 3200000,
+      "cumulative_train_seconds": 2306.3938706386834,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 33.84255418715287
+    },
+    {
+      "checkpoint": "ckpt_step_030000.pt",
+      "step": 30000,
+      "samples_seen": 3840000,
+      "cumulative_train_seconds": 2766.6445709001273,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 33.30047646813415
+    }
+  ],
+  "f4_checkpoints": [
+    {
+      "checkpoint": "ckpt_step_002000.pt",
+      "step": 2000,
+      "samples_seen": 256000,
+      "cumulative_train_seconds": 144.2458389410749,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 83.49079012649071
+    },
+    {
+      "checkpoint": "ckpt_step_005000.pt",
+      "step": 5000,
+      "samples_seen": 640000,
+      "cumulative_train_seconds": 351.3339155903086,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 75.2541080321239
+    },
+    {
+      "checkpoint": "ckpt_step_010000.pt",
+      "step": 10000,
+      "samples_seen": 1280000,
+      "cumulative_train_seconds": 695.0361138470471,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 71.11801904214337
+    },
+    {
+      "checkpoint": "ckpt_step_015000.pt",
+      "step": 15000,
+      "samples_seen": 1920000,
+      "cumulative_train_seconds": 1034.4621581546962,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 69.09780071882739
+    },
+    {
+      "checkpoint": "ckpt_step_020000.pt",
+      "step": 20000,
+      "samples_seen": 2560000,
+      "cumulative_train_seconds": 1376.1365439090878,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 67.60995388622479
+    },
+    {
+      "checkpoint": "ckpt_step_025000.pt",
+      "step": 25000,
+      "samples_seen": 3200000,
+      "cumulative_train_seconds": 1714.2833810048178,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 66.95434106130648
+    },
+    {
+      "checkpoint": "ckpt_step_030000.pt",
+      "step": 30000,
+      "samples_seen": 3840000,
+      "cumulative_train_seconds": 2055.7092656195164,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 66.75793313230179
+    }
+  ],
+  "f2_sampling_speed": {
+    "batch_size": 64.0,
+    "sample_steps": 50.0,
+    "repeats": 5.0,
+    "ddim_median_sec": 0.7585788797587156,
+    "vae_decode_median_sec": 0.005676647648215294,
+    "total_median_sec": 0.7642587535083294,
+    "ms_per_image": 11.941543023567647
+  },
+  "f4_sampling_speed": {
+    "batch_size": 64.0,
+    "sample_steps": 50.0,
+    "repeats": 5.0,
+    "ddim_median_sec": 0.640398602001369,
+    "vae_decode_median_sec": 0.007556830532848835,
+    "total_median_sec": 0.6480055265128613,
+    "ms_per_image": 10.125086351763457
+  },
+  "matched_time_comparison": {
+    "f4_final_reference": {
+      "checkpoint": "ckpt_step_030000.pt",
+      "step": 30000,
+      "samples_seen": 3840000,
+      "cumulative_train_seconds": 2055.7092656195164,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 66.75793313230179
+    },
+    "f2_closest_to_f4_final_time": {
+      "checkpoint": "ckpt_step_020000.pt",
+      "step": 20000,
+      "samples_seen": 2560000,
+      "cumulative_train_seconds": 1848.842777889222,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 34.92050573956533,
+      "time_diff_sec": -206.86648773029447,
+      "fid_diff_vs_f4_final": -31.83742739273646
+    },
+    "f2_final_reference": {
+      "checkpoint": "ckpt_step_030000.pt",
+      "step": 30000,
+      "samples_seen": 3840000,
+      "cumulative_train_seconds": 2766.6445709001273,
+      "peak_vram_mb": 1270.1953125,
+      "fid": 33.30047646813415
+    },
+    "f4_closest_to_f2_final_time": {
+      "checkpoint": "ckpt_step_030000.pt",
+      "step": 30000,
+      "samples_seen": 3840000,
+      "cumulative_train_seconds": 2055.7092656195164,
+      "peak_vram_mb": 685.45068359375,
+      "fid": 66.75793313230179,
+      "time_diff_sec": -710.9353052806109,
+      "fid_diff_vs_f2_final": 33.45745666416764
+    }
+  }
+}
