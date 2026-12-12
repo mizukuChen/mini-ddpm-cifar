@@ -1,0 +1,24 @@
+Classifier epoch 1/20 | loss=1.3699 | elapsed=5.8s
+Classifier epoch 2/20 | loss=0.9020 | elapsed=10.8s
+Classifier epoch 3/20 | loss=0.7016 | elapsed=15.8s
+Classifier epoch 4/20 | loss=0.5806 | elapsed=21.2s
+Classifier epoch 5/20 | loss=0.4988 | elapsed=26.4s
+Classifier epoch 6/20 | loss=0.4464 | elapsed=31.3s
+Classifier epoch 7/20 | loss=0.3917 | elapsed=36.7s
+Classifier epoch 8/20 | loss=0.3509 | elapsed=41.7s
+Classifier epoch 9/20 | loss=0.3123 | elapsed=46.7s
+Classifier epoch 10/20 | loss=0.2797 | elapsed=52.1s
+Classifier epoch 11/20 | loss=0.2461 | elapsed=56.9s
+Classifier epoch 12/20 | loss=0.2120 | elapsed=62.2s
+Classifier epoch 13/20 | loss=0.1894 | elapsed=67.6s
+Classifier epoch 14/20 | loss=0.1606 | elapsed=72.6s
+Classifier epoch 15/20 | loss=0.1339 | elapsed=77.6s
+Classifier epoch 16/20 | loss=0.1197 | elapsed=83.0s
+Classifier epoch 17/20 | loss=0.0995 | elapsed=88.3s
+Classifier epoch 18/20 | loss=0.0850 | elapsed=93.5s
+Classifier epoch 19/20 | loss=0.0791 | elapsed=98.5s
+Classifier epoch 20/20 | loss=0.0746 | elapsed=103.7s
+Classifier real CIFAR-10 test accuracy: 91.53%
+CFG 1 | accuracy=69.30% | sampling+decode=11.7s
+CFG 2 | accuracy=91.50% | sampling+decode=22.7s
+CFG 4 | accuracy=97.80% | sampling+decode=23.0s
