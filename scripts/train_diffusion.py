@@ -95,7 +95,7 @@ def build_pixel_batch_iterator(
     batch_size: int,
     horizontal_flip: bool,
     device: torch.device,
-) -> Iterator[torch.Tensor]:
+) -> Iterator[tuple[torch.Tensor, None]]:
     """Vectorized in-memory CIFAR-10 batch iterator (keeps dataset in CPU RAM)."""
     root = Path(data_dir) if data_dir is not None else DEFAULT_DATA_DIR
     ds = datasets.CIFAR10(root=str(root), train=True, download=True)
@@ -106,7 +106,7 @@ def build_pixel_batch_iterator(
     drop_last = n >= batch_size
     non_blocking = device.type == "cuda"
 
-    def _iter() -> Iterator[torch.Tensor]:
+    def _iter() -> Iterator[tuple[torch.Tensor, None]]:
         while True:
             perm = torch.randperm(n)
             limit = (n // batch_size) * batch_size if drop_last else n
@@ -117,7 +117,7 @@ def build_pixel_batch_iterator(
                 if horizontal_flip:
                     flip_mask = torch.rand((x_0.shape[0], 1, 1, 1), device=device) < 0.5
                     x_0 = torch.where(flip_mask, torch.flip(x_0, dims=[3]), x_0)
-                yield x_0
+                yield x_0, None
 
     return _iter()
 
@@ -128,7 +128,8 @@ def build_latent_batch_iterator(
     horizontal_flip: bool,
     posterior_mode: str,
     device: torch.device,
-) -> tuple[Iterator[torch.Tensor], float]:
+    conditional: bool = False,
+) -> tuple[Iterator[tuple[torch.Tensor, torch.Tensor | None]], float]:
     """Vectorized in-memory latent batch iterator (keeps float16 cache in CPU RAM)."""
     if posterior_mode not in ("sample", "mean"):
         raise ValueError(f"Unsupported posterior_mode: {posterior_mode!r}")
@@ -139,12 +140,13 @@ def build_latent_batch_iterator(
     mu_flip: torch.Tensor = cache["mu_flip"].contiguous()
     logvar_flip: torch.Tensor = cache["logvar_flip"].contiguous()
     scale_factor = float(cache["scale_factor"])
+    labels = cache["labels"] if conditional else None
 
     n = int(mu_orig.shape[0])
     drop_last = n >= batch_size
     non_blocking = device.type == "cuda"
 
-    def _iter() -> Iterator[torch.Tensor]:
+    def _iter() -> Iterator[tuple[torch.Tensor, torch.Tensor | None]]:
         while True:
             perm = torch.randperm(n)
             limit = (n // batch_size) * batch_size if drop_last else n
@@ -164,7 +166,8 @@ def build_latent_batch_iterator(
                     z = mu + torch.exp(0.5 * logvar) * torch.randn_like(mu)
                 else:
                     z = mu
-                yield z * scale_factor
+                y = labels[idx].to(device, non_blocking=non_blocking) if labels is not None else None
+                yield z * scale_factor, y
 
     return _iter(), scale_factor
 
@@ -256,6 +259,7 @@ def save_preview_grid(
     device: torch.device,
     use_amp: bool,
     out_path: Path,
+    y: torch.Tensor | None = None,
 ) -> None:
     """Sample a small preview grid using EMA weights without polluting GPU training peak VRAM."""
     sample_shape = tuple(x_T_preview.shape[1:])
@@ -263,6 +267,7 @@ def save_preview_grid(
         model=ema_model,
         device=device,
         x_T=x_T_preview,
+        y=y,
         num_steps=num_steps,
         eta=0.0,
         sample_shape=sample_shape,  # type: ignore[arg-type]
@@ -296,6 +301,12 @@ def main() -> None:
     model_cfg = cfg["model"]
     diff_cfg = cfg["diffusion"]
     mode = cfg["mode"]
+    num_classes = model_cfg.get("num_classes")
+    p_uncond = float(train_cfg.get("p_uncond", 0.0))
+    if num_classes is not None and (mode != "latent" or num_classes != 10):
+        raise ValueError("Conditional training requires CIFAR-10 latent mode and num_classes=10.")
+    if not 0.0 <= p_uncond <= 1.0 or (num_classes is None and p_uncond != 0.0):
+        raise ValueError("Nonzero p_uncond requires conditional training and must be at most 1.")
 
     set_seed(int(train_cfg["seed"]))
 
@@ -333,6 +344,7 @@ def main() -> None:
             horizontal_flip=bool(train_cfg.get("horizontal_flip", True)),
             posterior_mode=str(vae_cfg.get("posterior_mode", "sample")),
             device=device,
+            conditional=num_classes is not None,
         )
         if not args.no_preview:
             vae_cpu, _ = load_frozen_vae(resolve_path(vae_ckpt_str), torch.device("cpu"))
@@ -378,6 +390,9 @@ def main() -> None:
         generator=preview_gen,
         dtype=torch.float32,
     )
+    preview_labels = (
+        torch.arange(x_T_preview.shape[0]) % num_classes if num_classes is not None else None
+    )
 
     csv_path = out_dir / "history.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
@@ -403,7 +418,7 @@ def main() -> None:
     t_block_start = time.perf_counter()
 
     for step in range(1, total_steps + 1):
-        x_0 = next(data_iter)
+        x_0, y = next(data_iter)
 
         lr_now = compute_lr(step, total_steps, base_lr, min_lr, warmup_steps)
         for pg in optimizer.param_groups:
@@ -413,7 +428,7 @@ def main() -> None:
         optimizer.zero_grad(set_to_none=True)
         amp_ctx, _ = get_amp_context(device, use_amp)
         with amp_ctx:
-            loss = diffusion.p_losses(model, x_0)
+            loss = diffusion.p_losses(model, x_0, y=y, p_uncond=p_uncond)
 
         if scaler.is_enabled():
             scaler.scale(loss).backward()
@@ -506,6 +521,7 @@ def main() -> None:
                         device=device,
                         use_amp=use_amp,
                         out_path=preview_path,
+                        y=preview_labels,
                     )
 
             sync_if_cuda(device)
@@ -540,6 +556,7 @@ def main() -> None:
         "param_count": param_count,
         "total_steps": total_steps,
         "batch_size": batch_size,
+        "p_uncond": p_uncond,
         "samples_seen": samples_seen_total,
         "cumulative_train_seconds": cumulative_train_seconds,
         "steps_per_sec": total_steps / max(cumulative_train_seconds, 1e-8),
