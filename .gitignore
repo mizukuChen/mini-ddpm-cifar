@@ -10,6 +10,8 @@ runs/eval_vae_smoke/
 !runs/vae_f4_8x8x4/best.pt
 !runs/ddpm_pixel_32x32/ema.pt
 !runs/ldm_f4_8x8x4/ema.pt
+!runs/ldm_f2_16x16x4/ema.pt
+!runs/ldm_f2_16x16x4_cfg/ema.pt
 *.pth
 *.pdf
 *.typ
