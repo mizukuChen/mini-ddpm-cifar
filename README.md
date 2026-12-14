@@ -9,6 +9,13 @@
 | **题目 7** | `mini-ddpm-latent-ablation`：比较不同 VAE latent 压缩率对扩散生成的影响 | ✅ 已完成 | [REPORT.md](reports/t7_latent_ablation/REPORT.md) |
 | **题目 8** | `mini-ddpm-cifar-conditional`：CIFAR-10 10 类条件嵌入与 CFG 生成 | ✅ 已完成 | [REPORT.md](reports/t8_cifar_conditional/REPORT.md) |
 
+> **Mini-DDPM 系列仓库导航**
+> - 题目 1｜MNIST 无条件 DDPM：[mini-ddpm-mnist](https://github.com/mizukuChen/mini-ddpm-mnist)
+> - 题目 2｜MNIST 类别条件 DDPM + DDIM：[mini-ddpm-conditional](https://github.com/mizukuChen/mini-ddpm-conditional)
+> - 题目 3｜WebGPU 浏览器端部署：[mini-ddpm](https://github.com/mizukuChen/mini-ddpm)（[在线演示](https://mizukuChen.github.io/mini-ddpm/)）
+> - 题目 4｜MNIST 无分类器引导（CFG）：[mini-ddpm-cfg](https://github.com/mizukuChen/mini-ddpm-cfg)
+> - 题目 5–8｜CIFAR-10 VAE / LDM / 潜空间消融 / CFG：**mini-ddpm-cifar**（当前仓库）
+
 ---
 
 ## 1. 项目目录结构
